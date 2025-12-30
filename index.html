@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rover Mission | Lunar Landing Zone Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0e1a24;
+      --sky: #0a4c74;
+      --mist: #94a9a6;
+      --white: #ffffff;
+      --sand: #eef2f3;
+      --accent: #f9c846;
+      --shadow: rgba(7, 22, 35, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Space Grotesk", "Raleway", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--sand);
+      color: var(--ink);
+      line-height: 1.6;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--sky); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: linear-gradient(120deg, rgba(10, 76, 116, 0.9), rgba(14, 26, 36, 0.9)), url("images/Lunar Map.jpg") center/cover no-repeat;
+      color: var(--white);
+      padding: 24px 18px 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3px solid var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--white);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 64px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4vw, 46px);
+      margin: 0 0 12px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin: 0 0 18px;
+      color: #e9f2f8;
+      font-size: 17px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+      transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #1a1507;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.18);
+    }
+
+    main {
+      padding: 0 18px 72px;
+      max-width: 1100px;
+      margin: -56px auto 0;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: 0 16px 48px var(--shadow);
+      padding: 26px;
+      margin-bottom: 26px;
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+
+    .muted { color: #4a5a64; }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      background: var(--sand);
+      color: var(--sky);
+      border-radius: 999px;
+      font-weight: 600;
+      margin-right: 6px;
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .map-viewer {
+      background: #0b1225;
+      border-radius: 14px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      color: var(--white);
+    }
+
+    .map-image {
+      width: 100%;
+      border-radius: 12px;
+      background: #000;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .filter-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-buttons button {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-buttons button.active {
+      background: var(--accent);
+      color: #1a1507;
+      border-color: transparent;
+    }
+
+    details {
+      background: var(--sand);
+      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(14, 26, 36, 0.06);
+    }
+
+    details + details { margin-top: 10px; }
+    summary { cursor: pointer; font-weight: 700; }
+
+    form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label { font-weight: 600; color: #1f2e38; }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #c7d0d4;
+      font: inherit;
+      background: var(--white);
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    footer {
+      text-align: center;
+      padding: 28px 18px 60px;
+      color: #5a6b73;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="brand-mark">RM</div>
+        <div>
+          <div style="font-size:14px; letter-spacing:0.06em;">Rover Mission</div>
+          <div style="font-weight:500; color:#d7e7f1;">Lunar Landing Zone Explorer</div>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#map">Map</a>
+        <a href="#resources">Resources</a>
+        <a href="#vote">Submit Vote</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <div>
+        <div class="pill">Student Edition</div>
+        <h1>Pick the next lunar landing zone.</h1>
+        <p>Layer real mission data, compare sites, and vote on the safest, most useful place to land your imaginary rover.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#map">Explore the map</a>
+          <a class="btn btn-secondary" href="#resources">View datasets</a>
+        </div>
+      </div>
+      <div class="card" style="background: rgba(255,255,255,0.08); color: #e8f3f8; border: 1px solid rgba(255,255,255,0.12);">
+        <h3 style="margin-top:0;">Mission quick start</h3>
+        <ul style="padding-left: 18px; margin: 12px 0 6px;">
+          <li>Turn on terrain, water, and mineral layers.</li>
+          <li>Check historic landing sites for context.</li>
+          <li>Choose a mission goal and pick your zone.</li>
+          <li>Submit your vote and see the class tally.</li>
+        </ul>
+        <div style="font-weight:600;">Goal presets</div>
+        <div class="pill">Water ice hunt</div>
+        <div class="pill">Mineral scouting</div>
+        <div class="pill">Safe landing</div>
+        <div class="pill">Quick sample mission</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="intro">
+      <h2 class="section-title">How this page is organized</h2>
+      <p class="muted">One page, three parts: map explorer, dataset references, and a submit/vote form. Everything is static for now, so schools can run it offline or host on GitHub Pages.</p>
+      <div class="grid grid-3">
+        <div class="card" style="margin:0;">
+          <h3>Map explorer</h3>
+          <p>Toggle through pre-rendered lunar data layers (terrain, water likelihood, minerals, mission landings) to see how each changes your mission pick.</p>
+        </div>
+        <div class="card" style="margin:0;">
+          <h3>Resources</h3>
+          <p>Drop-down links to NASA and Open Lunar Registry datasets so classes can dig deeper or load the data into their own tools.</p>
+        </div>
+        <div class="card" style="margin:0;">
+          <h3>Submit &amp; vote</h3>
+          <p>Students pick a zone, set a mission goal, and submit a short rationale. Results can be collected in a spreadsheet or simple API later.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="map">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+        <div>
+          <h2 class="section-title">Lunar map &amp; layers</h2>
+          <p class="muted" style="max-width:720px;">These are static overlays to start. Use the buttons to switch between key layers: baseline terrain, terrain + minerals, and combined mission fit. Historic landings and registry data are provided as context.</p>
+        </div>
+        <a class="btn btn-primary" href="#vote">Ready? Submit your pick</a>
+      </div>
+      <div class="map-viewer">
+        <div class="filter-buttons">
+          <button type="button" class="active" data-image="images/Terrain_Alone.png">Terrain</button>
+          <button type="button" data-image="images/Terrain_Iron.png">Terrain + Minerals</button>
+          <button type="button" data-image="images/All_Data.png">All Layers (Mission Fit)</button>
+          <button type="button" data-image="images/ezgif.com-video-to-gif.gif">Animated Path (Sample)</button>
+        </div>
+        <img id="map-image" class="map-image" src="images/Terrain_Alone.png" alt="Lunar map layer preview">
+        <div class="card" style="margin:0; background: rgba(255,255,255,0.08); color:#dfeaf0; border: 1px solid rgba(255,255,255,0.1);">
+          <strong>Historic landings + registry:</strong>
+          <p style="margin:8px 0 0;">Use the Open Lunar Registry to overlay Apollo, Luna, Chang’e, Chandrayaan, and other missions. For this static demo, the pins are represented in the resource links below; upload them as GeoJSON for your own map tools.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="resources">
+      <h2 class="section-title">Resources (drop-down)</h2>
+      <p class="muted">These references point to lunar data that can be layered into the map. In this static page, we highlight where they come from so classes can explore further.</p>
+      <details open>
+        <summary>Open Lunar Registry (historic landings)</summary>
+        <p style="margin:10px 0 0;">Landing site records for Apollo, Luna, Chang’e, Chandrayaan, and more. Use as GeoJSON pins in your own map.</p>
+        <a href="https://lunarresourcesregistry.com/uncategorized/open-lunar-registry-educational-map/" target="_blank" rel="noreferrer">Open Lunar Registry educational map</a>
+      </details>
+      <details>
+        <summary>Terrain &amp; slope (LRO/LOLA)</summary>
+        <p style="margin:10px 0 0;">Laser altimeter data useful for slope/safety estimates. Commonly used to mask steep regions for landers and rovers.</p>
+      </details>
+      <details>
+        <summary>Water ice likelihood (polar M³ / neutron data)</summary>
+        <p style="margin:10px 0 0;">Spectral hints of water ice near the poles. Combine with lighting constraints for realistic mission plans.</p>
+      </details>
+      <details>
+        <summary>Minerals &amp; chemistry (M³ / spectral)</summary>
+        <p style="margin:10px 0 0;">Mineral signatures from orbital spectrometers to prioritize science sampling sites.</p>
+      </details>
+      <details>
+        <summary>Mission imagery (example)</summary>
+        <p style="margin:10px 0 0;">Placeholder for NASA visualizations such as the Chandrayaan-1 mineral map. Replace the map images above with newer NASA visuals as they become available.</p>
+      </details>
+    </section>
+
+    <section class="card" id="vote">
+      <h2 class="section-title">Submit your landing zone vote</h2>
+      <p class="muted">Pick a mission goal, describe your landing zone, and explain your choice. This form is front-end only—hook it up to a spreadsheet or API later.</p>
+      <form>
+        <div class="grid grid-2">
+          <div>
+            <label for="name">Name or team</label>
+            <input id="name" name="name" placeholder="e.g., Team Sea of Tranquility">
+          </div>
+          <div>
+            <label for="school">School / class</label>
+            <input id="school" name="school" placeholder="e.g., VSSEC Year 10">
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div>
+            <label for="goal">Mission goal</label>
+            <select id="goal" name="goal">
+              <option>Find water ice</option>
+              <option>Mineral scouting</option>
+              <option>Safe landing and base site</option>
+              <option>Quick sample-and-return</option>
+              <option>Lighting test mission</option>
+            </select>
+          </div>
+          <div>
+            <label for="layer">Key layer you relied on</label>
+            <select id="layer" name="layer">
+              <option>Terrain / slope</option>
+              <option>Water likelihood</option>
+              <option>Mineral / spectral</option>
+              <option>Historic landing proximity</option>
+              <option>Combined mission fit</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div>
+            <label for="zone">Landing zone (name or coordinates)</label>
+            <input id="zone" name="zone" placeholder="e.g., Rim of Shackleton crater">
+          </div>
+          <div>
+            <label for="reason">Why is this the best pick?</label>
+            <input id="reason" name="reason" placeholder="e.g., Good lighting + nearby ice + flat terrain">
+          </div>
+        </div>
+        <div>
+          <label for="notes">Notes (mission trade-offs, risks, or backup plans)</label>
+          <textarea id="notes" name="notes" placeholder="Tell us how you balanced science value vs. safety vs. travel distance."></textarea>
+        </div>
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary">Submit vote (static)</button>
+          <span class="muted">Hook this button to your preferred storage (Google Forms, spreadsheet API, or simple server endpoint).</span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    Rover Mission: student-friendly lunar landing explorer. Swap in your own images and data layers as you collect them. Remember to attribute NASA and the Open Lunar Registry when you use their datasets.
+  </footer>
+
+  <script>
+    (function() {
+      const buttons = document.querySelectorAll(".filter-buttons button");
+      const image = document.getElementById("map-image");
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const src = btn.getAttribute("data-image");
+          if (src) image.src = src;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
